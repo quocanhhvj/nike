@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike Store</title>
+  <style>
+    * { box-sizing: border-box; padding: 0; margin: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f4f4; }
+    header { background: #111; color: white; padding: 30px; text-align: center; }
+    header h1 { font-size: 3em; margin-bottom: 10px; }
+    header p { font-size: 1.2em; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover { transform: scale(1.02); }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .card-body h3 {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #e53935;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background: #000;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover { background: #e53935; }
+
+    .cart {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      width: 250px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      z-index: 10;
+    }
+
+    .cart h2 { margin-bottom: 10px; font-size: 1.2em; }
+    .cart-item { margin-bottom: 8px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+    .footer {
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .cart { position: static; width: 90%; margin: 0 auto; margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NIKE STORE</h1>
+    <p>Giày Nike chính hãng - Mới 100%</p>
+  </header>
+
+  <div class="cart">
+    <h2>🛒 Giỏ hàng</h2>
+    <div id="cart-items">
+      <p>Chưa có sản phẩm</p>
+    </div>
+  </div>
+
+  <section class="products">
+    <div class="card">
+      <img src="https://www.nike.ae/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw651db905/nk/e6d/a/4/1/f/a/e6da41fa_1be4_4ce5_b89c_22be4f1f02d4.jpg" alt="Nike Air Force 1">
+      <div class="card-body">
+        <h3>Nike Air Force 1 '07</h3>
+        <p class="price">2.800.000đ</p>
+        <div class="btn" onclick="addToCart('Nike Air Force 1 \'07')">Thêm vào giỏ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://www.sneakerfiles.com/wp-content/uploads/2023/02/nike-air-max-90-black-university-blue-fj4218-001-release-date-info.jpeg" alt="Nike Air Max 90">
+      <div class="card-body">
+        <h3>Nike Air Max 90</h3>
+        <p class="price">3.200.000đ</p>
+        <div class="btn" onclick="addToCart('Nike Air Max 90')">Thêm vào giỏ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/034cc462-5383-4bf9-853c-f05ca5ea5a9c/dunk-low-retro-se-shoes-V9t711.png" alt="Nike Dunk Low Retro">
+      <div class="card-body">
+        <h3>Nike Dunk Low Retro</h3>
+        <p class="price">2.950.000đ</p>
+        <div class="btn" onclick="addToCart('Nike Dunk Low Retro')">Thêm vào giỏ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://sneakernews.com/wp-content/uploads/2020/01/Air-Jordan-1-Low-UNC-AO9944-441-1-1.jpg?w=1140" alt="Air Jordan 1 Low">
+      <div class="card-body">
+        <h3>Air Jordan 1 Low</h3>
+        <p class="price">3.800.000đ</p>
+        <div class="btn" onclick="addToCart('Air Jordan 1 Low')">Thêm vào giỏ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.complex.com/images/fl_lossy,q_auto/c_crop,h_1137,w_1997,x_573,y_872/wgdgl7lrqbgdyrdpvmxl/nike-zoomx-vaporfly-next-10">
+      <div class="card-body">
+        <h3>Nike Vaporfly Next%</h3>
+        <p class="price">6.500.000đ</p>
+        <div class="btn" onclick="addToCart('Nike Vaporfly Next%')">Thêm vào giỏ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://sneakernews.com/wp-content/uploads/2020/07/Air-Jordan-1-Mid-Chicago-554724-173-4.jpg" alt="Air Jordan 1 Mid">
+      <div class="card-body">
+        <h3>Air Jordan 1 Mid</h3>
+        <p class="price">3.900.000đ</p>
+        <div class="btn" onclick="addToCart('Air Jordan 1 Mid')">Thêm vào giỏ</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2025 Nike Store Việt Nam | Thiết kế bởi Quốc Anh & Khánh
+  </footer>
+
+  <script>
+    let cart = [];
+    function addToCart(item) {
+      cart.push(item);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      container.innerHTML = "";
+      if (cart.length === 0) {
+        container.innerHTML = "<p>Chưa có sản phẩm</p>";
+        return;
+      }
+      cart.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `${item} <span style="float:right;color:red;cursor:pointer;" onclick="removeItem(${index})">x</span>`;
+        container.appendChild(div);
+      });
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+  </script>
+
+</body>
+</html>
